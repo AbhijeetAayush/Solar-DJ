@@ -25,7 +25,8 @@ export function Parallax({ children, className, speed = 0.18, range = 72 }: Para
       const view = window.innerHeight || 1;
       const center = rect.top + rect.height / 2 - view / 2;
       const shift = Math.max(-range, Math.min(range, -center * speed));
-      node.style.transform = `translate3d(0, ${shift.toFixed(2)}px, 0)`;
+      const tilt = Math.max(-2.4, Math.min(2.4, (center / view) * 3));
+      node.style.transform = `translate3d(0, ${shift.toFixed(2)}px, 0) rotateX(${tilt.toFixed(2)}deg)`;
     };
     const onScroll = () => {
       if (frame) return;

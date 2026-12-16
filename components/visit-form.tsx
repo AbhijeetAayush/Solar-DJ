@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { firm } from "@/lib/firm";
 
 type Need = "Rooftop solar" | "Electrical work" | "Both";
 
@@ -58,7 +59,7 @@ export function VisitForm() {
 
     setPending(true);
     const summary = [
-      "Mitra Constructions visit note",
+      "M/s Mitra Construction visit note",
       `Name: ${fields.name.trim()}`,
       `Place: ${fields.place.trim()}`,
       `Phone: ${fields.phone.trim()}`,
@@ -81,9 +82,15 @@ export function VisitForm() {
   if (prepared) {
     return (
       <div className="form-panel note" role="status">
-        <p>Nothing was sent. This site has no inbox yet. Copy the note and keep it until a phone or email is published.</p>
+        <p>The note is ready. This page does not send it. Open it in your mail to {firm.person}, or copy it.</p>
         <pre>{prepared}</pre>
-        <button className="submit" type="button" onClick={copy}>
+        <a
+          className="submit"
+          href={`mailto:${firm.email}?subject=${encodeURIComponent("Visit request")}&body=${encodeURIComponent(prepared)}`}
+        >
+          Send the note to {firm.person}
+        </a>
+        <button className="text-action" type="button" onClick={copy}>
           Copy the note
         </button>
       </div>

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Commissioner } from "next/font/google";
+import { firm } from "@/lib/firm";
 import "./globals.css";
 
 const commissioner = Commissioner({
@@ -10,15 +11,15 @@ const commissioner = Commissioner({
 });
 
 export const metadata: Metadata = {
-  title: "Mitra Constructions — rooftop solar and electrical work in West Bengal",
+  title: "M/s Mitra Construction — rooftop solar and electrical work in West Bengal",
   description:
-    "Mitra Constructions fits rooftop solar and the wiring for houses in West Bengal. Ask for a visit. WBSEDCL and PM Surya Ghar enlisted vendor.",
-  applicationName: "Mitra Constructions",
+    "M/s Mitra Construction, Mukherjee Para, Barasat. The solar roof, the plant, and the wiring for houses in West Bengal. Ask for Dwijen Das. WBSEDCL and PM Surya Ghar enlisted vendor 504187.",
+  applicationName: firm.name,
   robots: { index: true, follow: true },
   openGraph: {
-    title: "Mitra Constructions",
+    title: firm.name,
     description:
-      "Rooftop solar and electrical work for houses in West Bengal. Ask Mitra Constructions to the house.",
+      "The roof, the plant, and the wiring, from one firm in Barasat. Ask M/s Mitra Construction to the house.",
     locale: "en_IN",
     type: "website",
   },

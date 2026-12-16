@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T10:00:00.000Z",
+  "title": "Design System: Mitra Constructions",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Shaded ground",
+        "canonical": "#12110f",
+        "tonalRamp": ["#100e0c", "#161411", "#2a2622", "#45403a", "#6a635b", "#948c82", "#c4bbb0", "#f4ece3"]
+      },
+      "chalk": {
+        "role": "primary",
+        "displayName": "Chalk",
+        "canonical": "#f4ece3",
+        "tonalRamp": ["#2a2622", "#45403a", "#6a635b", "#948c82", "#c4bbb0", "#ddd4c8", "#f4ece3", "#f7f3ec"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#ddd2c4",
+        "tonalRamp": ["#241f1b", "#3a342e", "#574f47", "#756b61", "#9a8f83", "#b7ab9e", "#d4cbbf", "#f4ece3"]
+      },
+      "pin": {
+        "role": "secondary",
+        "displayName": "Brass",
+        "canonical": "#d4b483",
+        "tonalRamp": ["#2a241c", "#463c32", "#645648", "#82725e", "#a08d76", "#d4b483", "#ddd0be", "#f3ebe2"]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "rgba(244, 236, 227, 0.28)",
+        "tonalRamp": ["#161411", "#2a2622", "#45403a", "#6a635b", "#948c82", "#c4bbb0", "#ddd4c8", "#f4ece3"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The first measure only." },
+      "headline": { "displayName": "Headline", "purpose": "Section labels." },
+      "body": { "displayName": "Body", "purpose": "Sentences, at most 68 characters wide." },
+      "label": { "displayName": "Label", "purpose": "Controls, step names, and field names." }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "draw",
+        "value": "transform 1.5s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The longest rule draws once from the left. Reduced motion shows it complete."
+      },
+      {
+        "name": "state",
+        "value": "color 0.45s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Hover and the current step move within the same ink."
+      }
+    ],
+    "breakpoints": [
+      { "name": "narrow", "value": "720px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Line button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "The visit and the submit control. An underline, not a filled button.",
+      "html": "<button class=\"ds-line\">Request a visit</button>",
+      "css": ".ds-line { min-height: 44px; padding: 0.75rem 0; border: 0; border-bottom: 1px solid #f4ece3; background: transparent; color: #f4ece3; font-family: Commissioner, Arial Narrow, sans-serif; font-size: 1rem; letter-spacing: -0.02em; cursor: pointer; transition: color 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.45s cubic-bezier(0.16, 1, 0.3, 1); } .ds-line:hover { color: #d4b483; border-bottom-color: #d4b483; } .ds-line:focus-visible { outline: 1px solid #f4ece3; outline-offset: 4px; }"
+    },
+    {
+      "name": "Line field",
+      "kind": "input",
+      "refersTo": "input-line",
+      "description": "A name or place, written on the cloth.",
+      "html": "<label class=\"ds-field\"><span>Name</span><input class=\"ds-input\" /></label>",
+      "css": ".ds-field { display: grid; gap: 0.4rem; color: #f4ece3; font-family: Commissioner, Arial Narrow, sans-serif; } .ds-input { padding: 0.7rem 0 0.55rem; border: 0; border-bottom: 1px solid rgba(244, 236, 227, 0.28); border-radius: 0; background: transparent; color: #f4ece3; font: inherit; caret-color: #f4ece3; } .ds-input:hover { border-bottom-color: #d4b483; } .ds-input:focus-visible { outline: 1px solid #f4ece3; outline-offset: 4px; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "button-line",
+      "description": "The firm name and three text links on a hairline.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-brand\" href=\"#top\">M/s Mitra Constructions</a><a href=\"#scheme\">The scheme</a></nav>",
+      "css": ".ds-nav { display: flex; justify-content: space-between; gap: 1.5rem; align-items: baseline; padding-bottom: 0.9rem; border-bottom: 1px solid rgba(244, 236, 227, 0.28); font-family: Commissioner, Arial Narrow, sans-serif; } .ds-nav a { color: #f4ece3; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; } .ds-nav a:hover { text-decoration: underline; text-decoration-color: #d4b483; text-underline-offset: 0.28em; } .ds-nav a:focus-visible { outline: 1px solid #f4ece3; outline-offset: 4px; }"
+    },
+    {
+      "name": "Measure",
+      "kind": "custom",
+      "refersTo": "button-line",
+      "description": "A heading and a chalk rule. Length is the hierarchy.",
+      "html": "<article class=\"ds-measure\"><h1>The roof, before a promise</h1><div class=\"ds-rule\"></div></article>",
+      "css": ".ds-measure { font-family: Commissioner, Arial Narrow, sans-serif; color: #f4ece3; } .ds-measure h1 { margin: 0; font-weight: 300; font-size: clamp(2.1rem, 4.6vw, 4.4rem); letter-spacing: -0.03em; line-height: 1.02; } .ds-rule { height: 1px; margin-top: 0.85rem; background: #f4ece3; transform-origin: left center; animation: ds-draw 1.5s cubic-bezier(0.16, 1, 0.3, 1) both; } @keyframes ds-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } } @media (prefers-reduced-motion: reduce) { .ds-rule { animation: none; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The roof, measured",
+    "overview": "The page is a length of cloth in a shaded room. Nothing is cut until it is measured. Lines of unequal length carry the offer: the roof, the load, the scheme step. The visit is the end of the longest line, not a banner.\n\nThe personality is a dealer’s quiet and a tailor’s care. Density is low. Colour stays inside chalk, dust, and a muted pin. Motion is one line drawing itself, then small state changes on the same ink. West Bengal is in the sentences, in English.",
+    "keyCharacteristics": [
+      "One gothic face, Commissioner, light for display and regular for reading",
+      "Hairline rules instead of boxes",
+      "Unequal line lengths as the component",
+      "No photographs, no filled buttons, no bright colour",
+      "Text stays visible before any motion"
+    ],
+    "rules": [
+      { "name": "The Same Ink Rule", "body": "Progress, hover, and the current step change weight or which line is chalk. They do not introduce a new hue.", "section": "colors" },
+      { "name": "The One Pencil Rule", "body": "Do not add a second typeface for “technical” numbers or for a logo.", "section": "typography" },
+      { "name": "The Flat Cloth Rule", "body": "Do not float a card or a button off the cloth.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep the visit at the end of a line.",
+      "Do let line length carry importance.",
+      "Do keep body text at ink #d4cbbf or lighter on the ground #161411.",
+      "Do write scheme figures as the government’s, and point to the national portal."
+    ],
+    "donts": [
+      "Don't use a sun yellow, a leaf green, or a filled button.",
+      "Don't open with a photograph of panels.",
+      "Don't lay the page out as equal cards of icon, heading, and text.",
+      "Don't invent a phone, address, price, or installation count.",
+      "Don't add a second accent hue."
+    ]
+  }
+}

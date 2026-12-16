@@ -1,0 +1,178 @@
+{
+  "title": "Choose the visual world",
+  "question": "Which world should the Mitra Constructions site be built in? Keep the lead, take an alternate, steer, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "The roof, measured",
+      "kicker": "THE ROLL",
+      "lineage": "A darzi’s chalk on cloth, translated into a shaded dealer’s room",
+      "thesis": "Nothing is cut until the roof is measured. The page is that measuring.",
+      "palette": ["#161411", "#efe8dc", "#6e675f", "#9a8b78"],
+      "materials": ["matte shaded ground", "chalk marks", "one muted pin"],
+      "viewport": "Chalk measures cross the first screen: roof, load, subsidy step. The visit sits at the end of the longest line.",
+      "risk": "If the tailor is explained, the page becomes a costume. The marks have to be the real measures.",
+      "raised": [
+        { "from": "alphabet storm", "raise": "One measure changes in place, and the sentence stays readable the whole time." },
+        { "from": "glyph scene", "raise": "Tone comes from how dense the chalk is, not from a second colour." },
+        { "from": "cutting bench", "raise": "Progress is a chalk tick, never a change of colour." },
+        { "from": "arcade marquee", "raise": "Only the current step is in the light. The others stay in the same ink." }
+      ],
+      "wireframe": {
+        "cols": 12,
+        "rows": 10,
+        "regions": [
+          { "label": "name", "x": 0, "y": 0, "w": 8, "h": 1 },
+          { "label": "roof measure", "x": 0, "y": 2, "w": 12, "h": 2, "accent": true },
+          { "label": "load", "x": 0, "y": 5, "w": 7, "h": 1 },
+          { "label": "subsidy step", "x": 0, "y": 7, "w": 5, "h": 1 },
+          { "label": "visit", "x": 8, "y": 8, "w": 4, "h": 2, "accent": true }
+        ]
+      }
+    },
+    {
+      "id": "model-pick",
+      "label": "The shaded verandah",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "A Kolkata verandah at four in the afternoon",
+      "thesis": "You are already in the shade, looking up. The roof is the view.",
+      "palette": ["#d9d3c7", "#3c2f26", "#1a1614", "#243028"],
+      "materials": ["limewash", "teak", "a deep leaf almost black"],
+      "viewport": "The roofline sits above the rail. One sentence and the visit rest on the rail, not in a banner.",
+      "risk": "Quiet luxury rooms are where most refined solar sites land. Familiar, and easy to make generic.",
+      "wireframe": {
+        "cols": 12,
+        "rows": 10,
+        "regions": [
+          { "label": "roofline", "x": 0, "y": 0, "w": 12, "h": 6, "accent": true },
+          { "label": "rail sentence", "x": 0, "y": 7, "w": 8, "h": 2 },
+          { "label": "visit", "x": 8, "y": 7, "w": 4, "h": 2, "accent": true }
+        ]
+      }
+    },
+    {
+      "id": "challenger-miura",
+      "label": "The sheet that opens",
+      "verdict": "competitive",
+      "lineage": "A deployable folded sheet, gold removed",
+      "thesis": "The whole roof plan is folded small, then opens in one pull.",
+      "palette": ["#f3f1ec", "#1a1a1a", "#8d8a84", "#cfc8bc"],
+      "materials": ["matte sheet", "scored creases", "no foil"],
+      "viewport": "A hand-sized fold opens into the house plan. The visit is the corner you pull.",
+      "case": "The plan makes the roof intelligible. A Bengali household does not recognise an aerospace fold.",
+      "risk": "The fold can look like a diagram toy if the plan is not the actual house.",
+      "hero": "https://impeccable.style/worlds/cards/paper-folds-pleats-deployable-miura-orbit-sheet-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/paper-folds-pleats-deployable-miura-orbit-sheet.webp",
+      "wireframe": {
+        "cols": 12,
+        "rows": 10,
+        "regions": [
+          { "label": "folded packet", "x": 0, "y": 0, "w": 3, "h": 4 },
+          { "label": "open plan", "x": 3, "y": 0, "w": 9, "h": 8, "accent": true },
+          { "label": "pull to visit", "x": 8, "y": 8, "w": 4, "h": 2, "accent": true }
+        ]
+      }
+    },
+    {
+      "id": "challenger-laban",
+      "label": "The day, read upward",
+      "verdict": "competitive",
+      "lineage": "A dance score’s lengths, stripped of dance jargon",
+      "thesis": "The day on the roof is a score: morning, the hard hour, the hour the meter slows.",
+      "palette": ["#f7f4ee", "#111111", "#b7b1a6", "#2a2a28"],
+      "materials": ["score paper", "ink blocks", "hatch for shade"],
+      "viewport": "Time runs up the center. Block length is hours of sun. The visit is the next mark.",
+      "case": "A day’s generation becomes visible. The household does not know the notation it came from.",
+      "risk": "It can turn into a chart with a costume staff.",
+      "hero": "https://impeccable.style/worlds/cards/notation-diagram-systems-labanotation-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/notation-diagram-systems-labanotation.webp",
+      "wireframe": {
+        "cols": 12,
+        "rows": 10,
+        "regions": [
+          { "label": "morning", "x": 4, "y": 7, "w": 4, "h": 2 },
+          { "label": "hard hour", "x": 4, "y": 4, "w": 4, "h": 3, "accent": true },
+          { "label": "meter slows", "x": 4, "y": 1, "w": 4, "h": 2 },
+          { "label": "visit", "x": 9, "y": 8, "w": 3, "h": 2, "accent": true }
+        ]
+      }
+    },
+    {
+      "id": "challenger-alphabet",
+      "label": "Letter weather",
+      "verdict": "declined",
+      "lineage": "Letters that become weather",
+      "thesis": "A word breaks into weather and redraws the ground.",
+      "palette": ["#f7f7f5", "#111111", "#c5c8cc", "#d9dde2"],
+      "materials": ["paper", "black letter mass"],
+      "viewport": "One word occupies the screen and will not sit still.",
+      "case": "A household deciding on a roof will not find itself here, and the offer disappears.",
+      "risk": "The visit and the subsidy never become legible.",
+      "kept": "One measure may change in place, but the sentence stays readable.",
+      "hero": "https://impeccable.style/worlds/cards/dream-surreal-impossible-worlds-alphabet-storm-hero.webp"
+    },
+    {
+      "id": "challenger-ascii",
+      "label": "Glyph light",
+      "verdict": "declined",
+      "lineage": "A scene drawn only in typewriter characters",
+      "thesis": "Light is how dense the letters are.",
+      "palette": ["#0c0f0c", "#c6e2a0", "#6d8a55"],
+      "materials": ["one phosphor ink", "a character grid"],
+      "viewport": "The roof is a field of glyphs.",
+      "case": "Phosphor green fights the sober brief, and the offer becomes a puzzle.",
+      "risk": "It reads as a terminal, not a firm you would ask into the house.",
+      "kept": "Density, not a second colour, carries tone.",
+      "hero": "https://impeccable.style/worlds/cards/medium-native-ascii-live-scene-render-hero.webp"
+    },
+    {
+      "id": "challenger-cutting",
+      "label": "The select rail",
+      "verdict": "declined",
+      "lineage": "A film cutting bench",
+      "thesis": "The job is a strip of frames, and the place you stopped is flagged.",
+      "palette": ["#100c09", "#e36a1e", "#f4f1ea"],
+      "materials": ["film grain", "flag orange", "punched frames"],
+      "viewport": "An orange rail crosses a black sheet.",
+      "case": "The household does not know this bench, and the orange is a bright colour the brief refused.",
+      "risk": "Process steps in a film costume.",
+      "kept": "Progress is a mark, never a new colour.",
+      "hero": "https://impeccable.style/worlds/cards/operate-a-cutting-bench-select-rail-hero.webp"
+    },
+    {
+      "id": "challenger-arcade",
+      "label": "The lit marquee",
+      "verdict": "declined",
+      "lineage": "An arcade aisle",
+      "thesis": "One cabinet is lit. The aisle stays dark.",
+      "palette": ["#0e0e12", "#3ad1d9", "#e4569a", "#f2efe6"],
+      "materials": ["backlit marquee", "airbrush"],
+      "viewport": "A glowing sign over a dark row.",
+      "case": "Cyan and magenta are the bright colours the brief ruled out, and the tone is a game, not a house.",
+      "risk": "The firm starts to shout.",
+      "kept": "Only the current step is in the light.",
+      "hero": "https://impeccable.style/worlds/cards/pop-culture-shelf-arcade-marquee-row-hero.webp"
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "buildPath": { "value": "code", "toggle": false },
+  "canon": true,
+  "canonCard": {
+    "label": "The category standard",
+    "thesis": "The solar site this category always ships: a house, three benefits, a bright action.",
+    "palette": ["#f7f7f5", "#1a1a1a", "#e2b340", "#2f6b4f"],
+    "materials": ["white page", "roof photograph", "sun yellow"],
+    "viewport": "A wide photo of panels, a short promise, and a bright button.",
+    "risk": "It will look like every other rooftop vendor, on purpose.",
+    "wireframe": {
+      "cols": 12,
+      "rows": 10,
+      "regions": [
+        { "label": "roof photo", "x": 0, "y": 0, "w": 12, "h": 6 },
+        { "label": "promise", "x": 0, "y": 6, "w": 8, "h": 2 },
+        { "label": "bright button", "x": 0, "y": 8, "w": 4, "h": 2, "accent": true }
+      ]
+    }
+  },
+  "steer": true
+}

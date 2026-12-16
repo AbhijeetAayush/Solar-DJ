@@ -144,7 +144,7 @@ export function VisitForm() {
         ) : null}
       </label>
       <fieldset className="choices">
-        <legend>What should the visit look at?</legend>
+        <legend>What should we look at?</legend>
         <div>
           {needs.map((option) => (
             <label className="choice" key={option} data-checked={fields.need === option ? "true" : "false"}>
@@ -162,7 +162,7 @@ export function VisitForm() {
         {errors.need ? <p className="error">{errors.need}</p> : null}
       </fieldset>
       <label className="entry">
-        <span>Anything the roof or the board should know</span>
+        <span>A note about the house</span>
         <textarea name="note" value={fields.note} onChange={(event) => update("note", event.target.value)} />
         {errors.note ? <p className="error">{errors.note}</p> : null}
       </label>

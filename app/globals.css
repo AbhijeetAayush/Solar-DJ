@@ -194,12 +194,14 @@ h3 {
   min-height: 280px;
   overflow: hidden;
   background: #1c1916;
+  perspective: 1400px;
 }
 
 .hero-drift,
 .plate-drift {
   position: absolute;
   inset: -12% 0;
+  transform-style: preserve-3d;
   will-change: transform;
 }
 
@@ -228,6 +230,7 @@ h3 {
   align-items: flex-start;
   gap: 0.85rem;
   padding: 1.35rem var(--margin-end) 0.25rem var(--margin);
+  perspective: 1200px;
 }
 
 .aside {
@@ -267,6 +270,47 @@ h3 {
   padding: 2.75rem var(--margin-end) 0 var(--margin);
 }
 
+.house-scroll {
+  height: 430vh;
+  margin: 0 0 1.6rem;
+}
+
+.house-sticky {
+  position: sticky;
+  top: 7.25rem;
+  height: calc(100svh - 8.1rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.house-canvas {
+  position: relative;
+  flex: 1;
+  min-height: 240px;
+  background:
+    radial-gradient(ellipse at 42% 28%, rgba(255, 214, 160, 0.16), transparent 32%),
+    radial-gradient(ellipse at 50% 70%, rgba(212, 180, 131, 0.12), transparent 58%),
+    #161411;
+  border-top: 1px solid var(--brass);
+  overflow: hidden;
+}
+
+.house-canvas canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.house-note {
+  margin: 0;
+  max-width: 42ch;
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
 .lede,
 .media-copy p,
 .visit-intro p,
@@ -276,8 +320,209 @@ h3 {
 }
 
 .media-copy p + p,
-.lede + .cards {
-  margin-top: 0.85rem;
+.lede + .cards,
+.lede + .chrono {
+  margin-top: 1.15rem;
+}
+
+.chrono {
+  --chrono-fill: 0;
+  position: relative;
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chrono-rail {
+  position: absolute;
+  z-index: 0;
+  top: 1.15rem;
+  bottom: 1.7rem;
+  left: 0.575rem;
+  width: 1px;
+  background: var(--rule);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.chrono-fill {
+  display: block;
+  width: 1px;
+  height: 100%;
+  background: var(--brass);
+  transform-origin: top center;
+  transform: scaleY(var(--chrono-fill));
+  transition: transform 0.6s var(--ease);
+}
+
+.chrono-step {
+  display: block;
+  padding-bottom: 1.45rem;
+}
+
+.chrono-body {
+  margin-left: calc(1.15rem + 0.85rem);
+  max-width: var(--measure);
+}
+
+.chrono-body p {
+  margin: 0;
+}
+
+.chrono-body .source {
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+}
+
+.faqs {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.faq {
+  background: #1c1916;
+  border-top: 1px solid var(--brass);
+  border-radius: 0;
+}
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 52px;
+  padding: 0.9rem 1.15rem;
+  color: var(--chalk);
+  font-size: 1.15rem;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::marker {
+  content: "";
+}
+
+.faq-mark {
+  position: relative;
+  flex: 0 0 auto;
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.faq-mark::before,
+.faq-mark::after {
+  content: "";
+  position: absolute;
+  background: var(--brass);
+}
+
+.faq-mark::before {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+}
+
+.faq-mark::after {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+}
+
+.faq[open] summary {
+  color: var(--brass);
+}
+
+.faq summary:hover {
+  color: var(--brass);
+}
+
+.faq[open] .faq-mark::after {
+  display: none;
+}
+
+.faq p {
+  margin: 0;
+  padding: 0 1.15rem 1.15rem;
+}
+
+.chrono-switch {
+  display: grid;
+  grid-template-columns: 1.15rem minmax(0, 1fr);
+  grid-template-areas:
+    "node year"
+    "node title";
+  column-gap: 0.85rem;
+  row-gap: 0.12rem;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  margin: 0 0 0.35rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  list-style: none;
+}
+
+.chrono-switch::-webkit-details-marker {
+  display: none;
+}
+
+.chrono-switch::marker {
+  content: "";
+}
+
+.chrono-node {
+  grid-area: node;
+  width: 0.72rem;
+  height: 0.72rem;
+  justify-self: center;
+  border: 1px solid var(--brass);
+  background: var(--ground);
+  position: relative;
+  z-index: 1;
+}
+
+.chrono-year {
+  grid-area: year;
+  color: var(--ink);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+}
+
+.chrono-title {
+  grid-area: title;
+  color: var(--chalk);
+  font-size: 1.35rem;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.chrono-step[data-on="true"] .chrono-node {
+  background: var(--brass);
+}
+
+.chrono-step[data-on="true"] .chrono-year,
+.chrono-step[data-on="true"] .chrono-title {
+  color: var(--brass);
+}
+
+.chrono-switch:hover .chrono-year,
+.chrono-switch:hover .chrono-title {
+  color: var(--brass);
 }
 
 .cards {
@@ -286,6 +531,7 @@ h3 {
   margin: 0;
   padding: 0;
   list-style: none;
+  perspective: 1200px;
 }
 
 .card {
@@ -299,9 +545,15 @@ h3 {
   color: var(--brass);
 }
 
+.card .source {
+  margin-top: 0.85rem;
+  font-size: 0.95rem;
+}
+
 .media-card {
   display: grid;
   gap: 1.15rem;
+  perspective: 1200px;
 }
 
 .plate-frame {
@@ -541,12 +793,71 @@ td {
   color: var(--ink);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .house-scroll {
+    height: auto;
+  }
+
+  .house-sticky {
+    position: relative;
+    top: auto;
+    height: auto;
+  }
+
+  .house-canvas {
+    height: 54svh;
+    min-height: 260px;
+  }
+}
+
 @keyframes draw {
   from {
     transform: scaleX(0);
   }
   to {
     transform: scaleX(1);
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(12px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    transform: translate3d(0, -16px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero > div,
+  .hero > .visit-link {
+    animation: rise 0.8s var(--ease) both;
+  }
+
+  .hero > .visit-link {
+    animation-delay: 0.12s;
+  }
+
+  .reveal {
+    animation: rise 0.76s var(--ease) both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 28%;
+  }
+
+  .hero-drift,
+  .plate-drift {
+    animation: drift linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;
   }
 }
 
@@ -558,6 +869,19 @@ td {
 
   .cards-2 {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .chrono-rail {
+    left: calc(7rem + 0.85rem + 0.575rem);
+  }
+
+  .chrono-switch {
+    grid-template-columns: 7rem 1.15rem minmax(0, 1fr);
+    grid-template-areas: "year node title";
+  }
+
+  .chrono-body {
+    margin-left: calc(7rem + 1.15rem + 1.7rem);
   }
 
   .cards-3 {
@@ -589,6 +913,11 @@ td {
     grid-template-areas: "brand links visit";
     grid-template-columns: auto 1fr auto;
     align-items: center;
+  }
+
+  .house-sticky {
+    top: 4.6rem;
+    height: calc(100svh - 5.5rem);
   }
 
   .nav ul {
@@ -696,7 +1025,15 @@ td {
   }
 
   .hero-drift,
-  .plate-drift {
-    transform: none !important;
+  .plate-drift,
+  .hero > div,
+  .hero > .visit-link,
+  .reveal {
+    animation: none;
+    transform: none;
+  }
+
+  .chrono-fill {
+    transition: none;
   }
 }

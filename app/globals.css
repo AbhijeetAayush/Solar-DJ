@@ -311,6 +311,20 @@ h3 {
   font-size: 0.95rem;
 }
 
+@media (max-width: 899px) {
+  .house-sticky {
+    height: auto;
+  }
+
+  .house-canvas {
+    flex: none;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    height: auto;
+    min-height: 0;
+  }
+}
+
 .lede + p {
   margin: 0.9rem 0 0;
   max-width: var(--measure);

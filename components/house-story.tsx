@@ -1036,10 +1036,8 @@ export function HouseStory() {
     const approach = new THREE.Vector3();
     const inside = new THREE.Vector3();
     const lookFar = new THREE.Vector3(0.1, 1.05, -0.05);
-    const lookPhone = new THREE.Vector3(0.08, 1.12, 0.1);
     const lookMid = new THREE.Vector3(0.12, 1.08, -0.35);
     const lookNear = new THREE.Vector3(0.04, 1.08, -0.95);
-    const lookNearPhone = new THREE.Vector3(0.02, 1.12, -0.7);
     const camPos = new THREE.Vector3();
     const look = new THREE.Vector3();
     const along = (a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, t: number, out: THREE.Vector3) => {
@@ -1052,19 +1050,25 @@ export function HouseStory() {
       return out;
     };
 
+    const phoneMedia = window.matchMedia("(max-width: 899px)");
+    let phoneLayout = phoneMedia.matches;
+    const onPhone = () => {
+      phoneLayout = phoneMedia.matches;
+    };
+    phoneMedia.addEventListener("change", onPhone);
+
     const frameCamera = (progress: number) => {
-      const aspect = camera.aspect || 1;
-      const phone = aspect < 0.9;
+      const phone = phoneLayout;
       const enter = ramp(progress, 0.08, 0.78);
-      outside.set(phone ? 0.2 : 6.1, phone ? 1.42 : 4.15, phone ? 3.35 : 8.2);
-      inside.set(phone ? 0.04 : 0.02, phone ? 1.32 : 1.16, phone ? 2.15 : 1.72);
+      outside.set(6.1, 4.15, 8.2);
+      inside.set(phone ? 0.04 : 0.02, phone ? 1.28 : 1.16, phone ? 2.85 : 1.72);
       approach.copy(outside).lerp(inside, 0.42);
-      approach.y = phone ? 1.38 : 1.92;
+      approach.y = 1.92;
       along(outside, approach, inside, enter, camPos);
-      along(phone ? lookPhone : lookFar, lookMid, phone ? lookNearPhone : lookNear, enter, look);
+      along(lookFar, lookMid, lookNear, enter, look);
       camera.position.copy(camPos);
       camera.lookAt(look);
-      camera.fov = phone ? 50 + enter * 2 : 33 + enter * 3;
+      camera.fov = phone ? 33 + enter * 13 : 33 + enter * 3;
       camera.updateProjectionMatrix();
     };
 
@@ -1215,6 +1219,7 @@ export function HouseStory() {
       window.removeEventListener("scroll", onScroll);
       observer.disconnect();
       visibility.disconnect();
+      phoneMedia.removeEventListener("change", onPhone);
       geometries.forEach((geometry) => geometry.dispose());
       materials.forEach((material) => material.dispose());
       textures.forEach((texture) => texture.dispose());

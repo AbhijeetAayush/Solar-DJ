@@ -313,13 +313,15 @@ h3 {
 
 @media (max-width: 899px) {
   .house-sticky {
+    top: 7.25rem;
     height: auto;
   }
 
   .house-canvas {
     flex: none;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1 / 1;
+    max-height: 78svh;
     height: auto;
     min-height: 0;
   }
@@ -1005,6 +1007,15 @@ td {
 
   .reel-track {
     scroll-behavior: auto;
+  }
+}
+
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) {
+  .house-canvas {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1 / 1;
+    max-height: 78svh;
   }
 }
 
